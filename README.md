@@ -32,6 +32,14 @@ cargo test
 
 产物是 `target\release\Research.exe`。
 
+### 准备驱动
+
+本项目使用的驱动是 Magnet RAM Capture 的 `MagnetRAMCapture.sys`（下文按本地文件名写作 `Magnet.sys`），版本 1.0.0.0，带 Magnet Forensics 的有效签名。它是 Magnet Forensics 的免费工具，需要在[官网](https://www.magnetforensics.com/resources/magnet-ram-capture/)填写表单后下载。
+
+下载后可以核对：本项目测试所用文件的 SHA-256 为 `5fff657939e757922941162376adb86b7a37dc329a1f9969c70f23e7d54b7b4c`。
+
+该驱动的版权归 Magnet Forensics 所有，其[最终用户许可协议](https://www.magnetforensics.com/legal/)第 3 条禁止向第三方分发，因此仓库不附带驱动文件，请自行下载。
+
 ### 运行
 
 ```
@@ -64,7 +72,7 @@ Research.exe lsass all -v
    ```
 
 4. **读取的是正在运行的系统。** 目标页被换出物理内存时读到的是全 0，解析结果可能不完整。
-5. **不要提交敏感文件。** 驱动文件、抓取的内存和程序输出都不要放进仓库。
+5. **不要提交敏感文件。** 抓取的内存和程序输出都不要放进仓库；驱动文件受许可协议限制（见“准备驱动”），也不要提交。
 
 ## 已知限制
 
