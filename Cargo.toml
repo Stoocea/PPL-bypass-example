@@ -1,0 +1,8 @@
+[package]
+name = "Research"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+superfetch = "0.1.1"
+winapi = "0.3.9"
